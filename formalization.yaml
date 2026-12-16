@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "The sharp iid Berry–Esseen inequality by Fourier inversion"
+  description: >-
+    For independent copies of a centered real random variable of variance one
+    with finite third absolute moment, we prove Zolotarev’s conjecture.
+    The least Berry–Esseen constant for Kolmogorov distance at each positive
+    sample size is strictly below (3 + √10)/(6√(2π)). These constants
+    converge to that value. Both bounds follow by Fourier inversion.
+  authors: ["Bartosz Kołodziejek", "Kacper Rodziewicz"]
+  responsible_maintainers: ["Kacper Rodziewicz"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60F05", "60E15"]
+sources:
+  - title: "The sharp iid Berry–Esseen inequality by Fourier inversion"
+    authors: ["Bartosz Kołodziejek", "Kacper Rodziewicz"]
+    type: paper
+    relationship: formalizes
+    note: "Theorem 1.1 of the authors’ unpublished manuscript, December 2026."
+  - title: "Limits for a distribution, if the characteristic function is given in a finite domain"
+    authors: ["H. Prawitz"]
+    type: paper
+    relationship: background
+    note: "Fourier smoothing, Scandinavian Actuarial Journal (1972), 138–154."
+related_formalizations:
+  - id: "https://github.com/rodziewiczk/berry-esseen-iid-proof/tree/09da549eb3386047730dcc67c91f57e69582bdde/lean"
+    relationship: builds-on
+    note: "Probability model, Gaussian estimates, reflection and supporting Fourier lemmas."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-16-000026&version=1"
+    relationship: other
+    note: >-
+      The authors’ earlier proof also determines the fixed-size supremum
+      by reduction to two-point laws. The two developments share preliminary
+      lemmas. This proof derives the sharp constant directly by Fourier
+      inversion without importing the earlier theorem.
+status:
+  scope: "Theorem 1.1 for positive sample sizes, including strictness, least upper bound and convergence."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "AI assisted the authors with the mathematical argument, Lean proofs, checks and packaging."
+fidelity:
+  divergences: >-
+    Lean uses the normalized threshold x = H/√n and closed half-lines.
+    As described in Appendix F.4, the proof uses a quadratic minorant on
+    each half-line and retains a factor 4t³ in the polynomial test.
+    All sign checks are proved in Lean.
+review:
+  status: "agent-reviewed"
+  notes: "Codex compared the definitions and theorem with the manuscript. No independent peer review is claimed."
+alignment:
+  namespace: FourierIID
+  statements:
+    - source: "Theorem 1.1"
+      lean: FourierIID.zolotarev
+      module: Solution
+      status: proved

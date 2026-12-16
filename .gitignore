@@ -1,0 +1,9 @@
+/.lake/
+/.bench/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.ndjson
+__pycache__/
